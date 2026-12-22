@@ -1,6 +1,6 @@
 # Othello AI — Minimax Game Engine
 
-A fully functional **Othello/Reversi game engine** built in Java, featuring an AI opponent powered by the **Minimax algorithm with Alpha-Beta pruning** for optimal move computation.
+A fully functional **Othello/Reversi game engine** built in C++17, featuring an AI opponent powered by the **Minimax algorithm with Alpha-Beta pruning** for optimal move computation.
 
 ## 🎮 About the Game
 Othello (also known as Reversi) is a two-player strategy board game played on an 8×8 grid. Players take turns placing discs — Black (0) and White (1) — flipping the opponent's pieces when sandwiched. The player with the most discs at the end wins.
@@ -23,14 +23,15 @@ Othello (also known as Reversi) is a two-player strategy board game played on an
 ## 📁 Project Structure
 ```
 othello-ai/
-└── Othello.java      # Core game engine with AI logic
+└── Othello.cpp      # Core game engine with AI logic
 ```
 
 ## 🚀 How to Run
 
 ### Compile
 ```bash
-javac Othello.java
+g++ -std=c++17 -O2 Othello.cpp -o othello
+./othello input.txt 4
 ```
 
 ### Input Format
@@ -41,8 +42,8 @@ Create an `input.txt` file:
 ```
 
 ### Use in Code
-```java
-Othello game = new Othello("input.txt");
+```cpp
+Othello game("input.txt");
 
 // Get best move at depth 4
 int move = game.bestMove(4);
@@ -50,7 +51,7 @@ int row = move / 8;
 int col = move % 8;
 
 // Simulate full game at depth 4
-ArrayList<Integer> moves = game.fullGame(4);
+std::vector<int> moves = game.fullGame(4);
 ```
 
 ## 🧠 Key Classes & Methods
@@ -60,11 +61,11 @@ ArrayList<Integer> moves = game.fullGame(4);
 | `bestMove(k)` | Returns best move position (row*8 + col) at depth k |
 | `fullGame(k)` | Returns full move sequence for a complete game |
 | `boardScore()` | Evaluates current board from active player's perspective |
-| `minMaxTree(...)` | Core Minimax + Alpha-Beta pruning recursive function |
-| `getBoardCopy()` | Returns a deep copy of the current board |
+| `negamax(...)` | Core Minimax + Alpha-Beta pruning recursive function |
+| `getBoardCopy()` | Returns a copy of the current board |
 | `getWinner()` | Returns winner: 0 (Black), 1 (White), -1 (draw/ongoing) |
 
 ## 💻 Tech Stack
-- **Language:** Java
+- **Language:** C++17
 - **Algorithm:** Minimax with Alpha-Beta Pruning
 - **Domain:** Game AI / Competitive Programming
