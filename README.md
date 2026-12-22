@@ -69,3 +69,7 @@ std::vector<int> moves = game.fullGame(4);
 - **Language:** C++17
 - **Algorithm:** Minimax with Alpha-Beta Pruning
 - **Domain:** Game AI / Competitive Programming
+
+## Development
+
+Updated from my MacBook Neo.
